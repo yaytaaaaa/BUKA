@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>MODE KEHANCURAN</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: Impact, sans-serif;
+    color: white;
+    text-align: center;
+}
+
+/* BACKGROUND API */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("https://i.gifer.com/7efs.gif") center/cover no-repeat;
+    opacity: 0.4;
+    z-index: -2;
+}
+
+/* RETAKAN */
+.crack {
+    position: fixed;
+    inset: 0;
+    background: url("https://i.imgur.com/0T9XGzF.png") center/cover no-repeat;
+    pointer-events: none;
+    opacity: 0.6;
+    animation: flash 0.2s;
+}
+
+@keyframes flash {
+    from { opacity: 0; }
+    to { opacity: 0.6; }
+}
+
+/* JUDUL */
+#judul {
+    font-size: 90px;
+    animation: explode 1s ease-out;
+}
+
+@keyframes explode {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.7); }
+    100% { transform: scale(1); }
+}
+
+/* BUTTON */
+button {
+    padding: 15px 30px;
+    font-size: 22px;
+    margin: 15px;
+    cursor: pointer;
+    border-radius: 10px;
+    background: crimson;
+    color: white;
+}
+
+/* API TEXT */
+#bangsat span {
+    display: inline-block;
+    font-size: 60px;
+    color: orange;
+    animation: fire 0.3s infinite alternate;
+}
+
+@keyframes fire {
+    from { text-shadow: 0 0 10px red; transform: translateY(0); }
+    to { text-shadow: 0 0 30px yellow; transform: translateY(-10px); }
+}
+
+/* MONYET MUTER */
+#monyet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 50px;
+    display: none;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg) translateX(200px); }
+    to { transform: rotate(360deg) translateX(200px); }
+}
+
+/* SHAKE */
+@keyframes shake {
+    0% { transform: translate(0); }
+    25% { transform: translate(8px, -8px); }
+    50% { transform: translate(-8px, 8px); }
+    75% { transform: translate(8px, 8px); }
+    100% { transform: translate(0); }
+}
+
+.shake {
+    animation: shake 0.15s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="judul">WOI!!!!</h1>
+
+<button onclick="modeGila()">APA!</button>
+<button onclick="monyet()">CING</button>
+
+<div id="bangsat"></div>
+<div id="monyet">AKU MONYET</div>
+
+<audio id="boom" src="https://www.myinstants.com/media/sounds/explosion.mp3"></audio>
+
+<script>
+let chaos = 0;
+
+function modeGila() {
+    chaos++;
+
+    document.body.classList.add("shake");
+    document.getElementById("boom").play();
+
+    // tulisan api
+    const text = "BANGSAT";
+    const box = document.getElementById("bangsat");
+    box.innerHTML = "";
+
+    [...text].forEach((h, i) => {
+        setTimeout(() => {
+            let s = document.createElement("span");
+            s.innerText = h;
+            box.appendChild(s);
+        }, i * 150);
+    });
+
+    // efek retak
+    const crack = document.createElement("div");
+    crack.className = "crack";
+    document.body.appendChild(crack);
+
+    setTimeout(() => crack.remove(), 600);
+
+    // makin sering klik = makin chaos
+    if (chaos > 5) {
+        document.body.style.backgroundColor = "darkred";
+    }
+}
+
+function monyet() {
+    document.getElementById("monyet").style.display = "block";
+}
+</script>
+
+</body>
+</html>
